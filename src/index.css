@@ -1,0 +1,186 @@
+@font-face {
+  font-family: 'Axi Saans';
+  src: url('/fonts/SaansVF.woff2') format('woff2'),
+       url('/fonts/SaansVF.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Axi-inspired design tokens */
+:root {
+  /* Font family: Axi Saans (Displaay trial variable font). */
+  --font-sans: 'Axi Saans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+
+  /* Brand colors */
+  --color-brand-red: #E61C3F;
+  --color-brand-red-dark: #C8102E;
+  --color-brand-navy: #0F172A;
+  --color-brand-slate: #64748B;
+
+  /* Spacing scale (Axi-inspired: generous whitespace) */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Border radius (Axi: rounded, modern) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
+
+  /* Shadows (Axi: soft, layered) */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Base styles */
+* {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Consistent icon sizing */
+.icon-sm { width: 1rem; height: 1rem; }
+.icon-md { width: 1.25rem; height: 1.25rem; }
+.icon-lg { width: 1.5rem; height: 1.5rem; }
+.icon-xl { width: 2rem; height: 2rem; }
+
+/* Axi-style card component */
+.axi-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+}
+
+.axi-card-hover {
+  transition: all 0.2s ease;
+}
+
+.axi-card-hover:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+}
+
+/* Axi-style button */
+.axi-btn-primary {
+  background: var(--color-brand-red);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-xl);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(230, 28, 63, 0.2);
+}
+
+.axi-btn-primary:hover {
+  background: var(--color-brand-red-dark);
+  box-shadow: 0 6px 16px rgba(230, 28, 63, 0.3);
+}
+
+/* Axi-style input */
+.axi-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: var(--radius-xl);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.axi-input:focus {
+  border-color: var(--color-brand-red);
+  box-shadow: 0 0 0 3px rgba(230, 28, 63, 0.1);
+}
+
+/* Axi-style badge */
+.axi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: var(--radius-full);
+}
+
+/* Triangular cut motif (Axi-style diagonal section edges) */
+.axi-cut-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+.axi-cut-top {
+  clip-path: polygon(0 12%, 100% 0, 100% 100%, 0 100%);
+}
+.axi-cut-both {
+  clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+}
+
+/* Dark-rock photography feel (real dark-rock photo + gradient overlay + subtle texture) */
+.axi-dark-rock {
+  background:
+    linear-gradient(135deg, rgba(11, 18, 32, 0.78) 0%, rgba(30, 41, 59, 0.62) 50%, rgba(15, 23, 42, 0.82) 100%),
+    url('/images/dark-rock.jpg') center/cover no-repeat;
+  position: relative;
+}
+.axi-dark-rock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+.axi-dark-rock > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Axi Saans note: proprietary font; Inter is the closest free alternative */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
