@@ -1,25 +1,18 @@
-# Axi Saans Font — Licensing & Production Build
+# Font — Plus Jakarta Sans (free, Google Fonts)
 
 ## Current state
-`public/fonts/SaansVF.woff2` is the **Displaay trial** variable font converted to WOFF2 for development/preview only.
-It must be replaced with a **properly licensed production build** before any public/commercial deployment.
+The project uses **Plus Jakarta Sans** (weights 300–800) loaded from Google Fonts as the primary sans-serif font.
+This replaces the earlier proprietary "Axi Saans" trial font (Displaay), which was personal-use only.
 
-## Steps to obtain a licensed build
+## Why the change
+Axi Saans (Displaay) is a paid typeface. To avoid licensing restrictions and allow free commercial use, the font was swapped for Plus Jakarta Sans, a free geometric sans-serif available on Google Fonts that is visually close to Axi Saans.
 
-1. **Purchase a license** from Displaay (https://displaay.net/typeface/saans/) for the intended use (web, app, or desktop). Choose the weights/widths you need (Saans, Saans Mono, Saans Semi Mono).
-2. **Download** the licensed font files (OTF/TTF/WOFF2) from your Displaay account.
-3. **Place** the licensed source files in a working directory (e.g. `fonts-src/`).
-4. **Convert to WOFF2** (if not already provided):
-   - Install fonttools: `pip install fonttools brotli`
-   - Run: `python3 scripts/convert-font.py <input.ttf> public/fonts/SaansVF.woff2`
-   - For a variable font, a single WOFF2 is enough (font-weight range 100–900).
-5. **Verify** in `src/index.css` that the `@font-face` src points at `/fonts/SaansVF.woff2`.
-6. **Remove** the trial files (`SaansVF.ttf`, `SaansVF.woff2` trial) and any trial-only references.
-7. **Confirm** licensing terms cover the deployed domains/environments (preview + production).
+## Where it's wired
+- `index.html`: Google Fonts `<link>` for Plus Jakarta Sans + JetBrains Mono.
+- `src/index.css`: `--font-sans` CSS variable.
+- `tailwind.config.js`: `fontFamily.sans`.
 
-## Conversion helper
-`scripts/convert-font.py` converts any TTF/OTF to WOFF2 using fonttools.
-
-## Notes
-- The `@font-face` declaration supports a WOFF2 primary with a TTF fallback. Keep the fallback only during migration; remove it once the licensed WOFF2 ships.
-- Do not commit trial fonts to production builds.
+## Reverting / upgrading later
+If a licensed Axi Saans build is obtained later, follow the previous steps in git history (FONT-LICENSING.md prior version) to swap back. The `scripts/convert-font.py` helper remains available for WOFF2 conversion.
+" instructions">
+Updated to reflect Plus Jakarta Sans swap
